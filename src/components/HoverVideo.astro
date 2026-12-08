@@ -1,0 +1,71 @@
+---
+/**
+ * A poster image that turns into a muted, looping video while the pointer is over
+ * the nearest [data-hv-root] ancestor (or the element itself). On touch devices the
+ * video plays while it is mostly on screen. The video file is only requested on first play.
+ */
+interface Props { src: string; poster: string; class?: string }
+const { src, poster, class: cls } = Astro.props;
+---
+<span class:list={['hv', cls]} data-hv>
+  <img class="hv-poster" src={poster} alt="" loading="lazy" decoding="async" />
+  <video class="hv-video" muted loop playsinline preload="none" data-src={src} aria-hidden="true" tabindex="-1"></video>
+  <span class="hv-hint" aria-hidden="true"><svg viewBox="0 0 16 16" width="9" height="9"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg><span class="hv-hint-t">hover to play</span></span>
+  <span class="hv-bar" aria-hidden="true"><i></i></span>
+</span>
+
+<script>
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  type Ctl = { play: () => void; stop: () => void };
+  const ctls = new WeakMap<Element, Ctl>();
+
+  function setup(hv: HTMLElement) {
+    const v = hv.querySelector<HTMLVideoElement>('video');
+    const bar = hv.querySelector<HTMLElement>('.hv-bar i');
+    if (!v) return;
+    const root = hv.closest<HTMLElement>('[data-hv-root]') ?? hv;
+    let want = false;
+    let resetTimer = 0;
+
+    const play = () => {
+      want = true;
+      clearTimeout(resetTimer);
+      if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+      hv.classList.add('is-loading');
+      v.play().catch(() => hv.classList.remove('is-loading'));
+    };
+    const stop = () => {
+      want = false;
+      v.pause();
+      hv.classList.remove('is-playing', 'is-loading');
+      // rewind once the poster has faded back in
+      resetTimer = window.setTimeout(() => { if (!want && v.getAttribute('src')) v.currentTime = 0; }, 350);
+    };
+    ctls.set(hv, { play, stop });
+
+    v.addEventListener('playing', () => { hv.classList.remove('is-loading'); if (want) hv.classList.add('is-playing'); else v.pause(); });
+    v.addEventListener('timeupdate', () => { if (bar && v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; });
+
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' || finePointer.matches) play(); });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' || finePointer.matches) stop(); });
+    root.addEventListener('focusin', play);
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node | null)) stop(); });
+  }
+
+  const els = document.querySelectorAll<HTMLElement>('[data-hv]');
+  els.forEach(setup);
+
+  // Touch screens have no hover: play the clip while it is mostly visible.
+  if (!finePointer.matches && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const c = ctls.get(e.target);
+        if (!c) return;
+        if (e.isIntersecting && e.intersectionRatio >= 0.7) c.play(); else c.stop();
+      });
+    }, { threshold: [0, 0.7] });
+    els.forEach((el) => io.observe(el));
+  }
+</script>

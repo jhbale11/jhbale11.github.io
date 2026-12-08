@@ -20,8 +20,8 @@ teaser: "/images/publications/nurses-vibe-coding.webp"
 teaserAlt: "Overview of the 110-minute participatory design workshop with five nurses: a pre-session, three phases (initial exploration, discovery and selection, vibe coding) and a post-session"
 tags: [hai, health]
 areas: [Participatory Design, Vibe Coding, Real-Time Prototyping, User Engagement, Co-Design]
-selected: true
-order: 6
+selected: false
+order: 8
 scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=j03Cb5MAAAAJ&citation_for_view=j03Cb5MAAAAJ:zYLM7Y9cAGgC"
 conferenceUrl: "https://chi2026.acm.org/"
 conferenceName: "CHI 2026, Barcelona"

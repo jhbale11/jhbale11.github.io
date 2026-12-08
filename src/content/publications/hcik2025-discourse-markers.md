@@ -17,7 +17,7 @@ pages: "431–437"
 tags: [hai]
 areas: [Conversational Agents, Voice Interfaces, Korean Pragmatics]
 selected: false
-order: 2
+order: 6
 lang: ko
 abstractSource: overview
 url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12131514"

@@ -21,8 +21,12 @@ teaserAlt: "Co-Overcooked task environment: sequential soup preparation workflow
 tags: [hai, agents]
 pdf: "/papers/2026-co-overcooked.pdf"
 areas: [Human-AI Collaboration, Partner Modeling, Shared Mental Models, Team Composition, Cognitive Load]
+video: "/videos/co-overcooked.mp4"
+videoPreview: "/videos/co-overcooked-preview.mp4"
+videoPoster: "/videos/co-overcooked-poster.webp"
 selected: true
-order: 3
+highlightOrder: 4
+order: 6
 scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=j03Cb5MAAAAJ&citation_for_view=j03Cb5MAAAAJ:YsMSGLbcyi4C"
 conferenceUrl: "https://cognitivesciencesociety.org/cogsci-2026/"
 conferenceName: "CogSci 2026, Rio de Janeiro"

@@ -18,8 +18,12 @@ teaserAlt: "ToneCanvas interface: a manuscript editor with persistent watercolor
 tags: [hai, creative]
 pdf: "/papers/2026-tonecanvas.pdf"
 areas: [Narrative Consistency, Character Voice, Visual Text Analytics, LLM-Augmented Interface]
+video: "/videos/tonecanvas.mp4"
+videoPreview: "/videos/tonecanvas-preview.mp4"
+videoPoster: "/videos/tonecanvas-poster.webp"
 selected: true
-order: 4
+highlightOrder: 6
+order: 3
 conferenceUrl: "https://uist.acm.org/2026/"
 conferenceName: "UIST 2026"
 bibkey: kim2026tonecanvas

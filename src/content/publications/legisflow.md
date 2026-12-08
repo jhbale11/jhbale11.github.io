@@ -19,7 +19,11 @@ teaser: "/images/publications/legisflow.webp"
 teaserAlt: "LegisFlow interface for Korean statutory research with interactive amendment timelines and inter-statute relationship analysis"
 tags: [hai, legal, vis]
 areas: [Human-AI Interaction, Legal Tech, Temporal Interfaces]
+video: "/videos/legisflow.mp4"
+videoPreview: "/videos/legisflow-preview.mp4"
+videoPoster: "/videos/legisflow-poster.webp"
 selected: true
+highlightOrder: 2
 order: 1
 scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=j03Cb5MAAAAJ&citation_for_view=j03Cb5MAAAAJ:IjCSPb-OGe4C"
 conferenceUrl: "https://uist.acm.org/2025/"

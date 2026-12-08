@@ -7,7 +7,9 @@ import { getPubs } from '../lib/pubs';
 import PubCard from '../components/PubCard.astro';
 
 const pubs = await getPubs();
-const selected = pubs.filter((p) => p.data.selected);
+const selected = pubs
+  .filter((p) => p.data.selected)
+  .sort((a, b) => (a.data.highlightOrder ?? 99) - (b.data.highlightOrder ?? 99));
 const upcoming = news.filter((n) => n.upcoming);
 const past = news.filter((n) => !n.upcoming);
 const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces', '⚖️ Legal Tech', '🩺 Health Informatics', '📚 Education', '✍️ Writing & Translation'];
@@ -34,6 +36,10 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
     <div class="hero-photo-wrap" data-photo-toggle role="button" tabindex="0" aria-pressed="false" aria-label="Toggle profile photo and story bubbles" title="Tap to see my story">
       <span class="story-ring" aria-hidden="true"></span>
       <img class="hero-photo" src="/images/profile.jpg" alt={`Portrait of ${site.name}`} width="290" height="290" />
+      <div class="visits" data-visits role="status" aria-label="Visitor count">
+        <span class="vrow today"><span class="k">Today</span><span class="v" data-today>–</span></span>
+        <span class="vrow"><span class="k">Total</span><span class="v" data-total>–</span></span>
+      </div>
       <div class="bubbles" aria-hidden="true">
         <svg class="bubble b1" viewBox="-6 -6 212 212">
           <defs>
@@ -121,7 +127,7 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
       <p class="section-title"><span><span class="emoji">🗓️</span>Upcoming</span></p>
       <ul class="side-list">
         {upcoming.map((n) => (
-          <li><span aria-hidden="true">{n.emoji}</span><span><span class="d">{n.date}</span>{n.href ? <a href={n.href}>{n.title}</a> : n.title}</span></li>
+          <li><span aria-hidden="true">{n.emoji}</span><span><span class="d">{n.date}</span>{n.href ? <a href={n.href} {...(/^https?:/.test(n.href) ? { target: '_blank', rel: 'noopener' } : {})}>{n.title}</a> : n.title}</span></li>
         ))}
       </ul>
       <p class="section-title" style="margin-top: 2rem"><span><span class="emoji">🏅</span>Honors</span></p>
@@ -165,4 +171,48 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
   wrap?.addEventListener('click', toggle);
   if (location.hash === '#story') toggle();
   wrap?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+</script>
+
+<script>
+  // Page-view counter backed by the free Abacus counting API (https://abacus.jasoncameron.dev).
+  // Every load of the home page, including a refresh, adds one to today's and the all-time count.
+  const API = 'https://abacus.jasoncameron.dev';
+  const NS = 'jhbale11-github-io';
+  const TOTAL_BASE = 3213; // the very first counted visit shows 3,214
+  const badge = document.querySelector<HTMLElement>('[data-visits]');
+  const todayEl = badge?.querySelector<HTMLElement>('[data-today]');
+  const totalEl = badge?.querySelector<HTMLElement>('[data-total]');
+  // "Today" follows Korea time.
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  // Local previews read the counters without adding to them.
+  const isLocal = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
+  const op = isLocal ? 'get' : 'hit';
+
+  async function count(key: string): Promise<number> {
+    const r = await fetch(`${API}/${op}/${NS}/${key}`, { cache: 'no-store' });
+    if (r.status === 404) return 0;
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    return typeof j.value === 'number' ? j.value : 0;
+  }
+  const fmt = new Intl.NumberFormat('en-US');
+  function animate(el: HTMLElement, to: number) {
+    const from = Math.max(0, to - 12);
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 700);
+      el.textContent = fmt.format(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  if (badge && todayEl && totalEl) {
+    Promise.all([count(`day-${day}`), count('total')])
+      .then(([today, total]) => {
+        animate(todayEl, today);
+        animate(totalEl, TOTAL_BASE + total);
+        badge.classList.add('is-ready');
+      })
+      .catch(() => badge.remove());
+  }
 </script>

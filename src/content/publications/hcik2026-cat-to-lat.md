@@ -18,7 +18,7 @@ teaserAlt: "The LAT tool prototype: (A) chunk-based navigation, (B) sync-highlig
 tags: [hai, creative]
 areas: [LLM Translation, Machine Translation Post-Editing, Computer-Aided Translation, Co-design Research, LLM-Assisted Translation]
 selected: false
-order: 1
+order: 10
 lang: ko
 url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12745756"
 bibkey: kim2026catlat

@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icons from './Icons.astro';
-import { groupKey } from '../lib/pubs';
+import HoverVideo from './HoverVideo.astro';
+import { groupKey, isFirstAuthor } from '../lib/pubs';
 import { publisherLabel } from '../lib/links';
 
 interface Props { pub: CollectionEntry<'publications'> }
@@ -13,9 +14,11 @@ const publisher = d.doi ?? (d.url && d.url !== d.arxiv ? d.url : undefined);
 const venue = d.venueShort;
 const tagLabel: Record<string, string> = { hai: 'hai', legal: 'legal', health: 'health', edu: 'edu', creative: 'creative', agents: 'agents', vis: 'vis' };
 ---
-<article class="rcard" data-first={d.category === 'first-author' ? '1' : '0'} data-type={type} data-tags={d.tags.join(' ')} data-year={d.year}>
-  <a class="rcard-img" href={href} aria-label={d.title}>
-    {d.teaser ? <img src={d.teaser} alt="" loading="lazy" /> : <span class="rcard-ph"><span>{d.shortTitle ?? '📄'}</span></span>}
+<article class:list={['rcard', { 'has-video': !!d.videoPreview }]} data-hv-root data-first={isFirstAuthor(pub) ? '1' : '0'} data-type={type} data-tags={d.tags.join(' ')} data-year={d.year}>
+  <a class:list={['rcard-img', { 'is-video': !!d.videoPreview }]} href={href} aria-label={d.title}>
+    {d.videoPreview && d.videoPoster
+      ? <HoverVideo src={d.videoPreview} poster={d.videoPoster} />
+      : d.teaser ? <img src={d.teaser} alt="" loading="lazy" /> : <span class="rcard-ph"><span>{d.shortTitle ?? '📄'}</span></span>}
   </a>
   <div class="rcard-body">
     <div>

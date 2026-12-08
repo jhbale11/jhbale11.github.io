@@ -18,8 +18,12 @@ teaserAlt: "The DEBSIM interface with three friction points: (A) topic selection
 pdf: "/papers/2026-debsim.pdf"
 tags: [hai, edu]
 areas: [Argumentation tutoring, Intelligent tutoring systems, Adaptive scaffolding, Assistance dilemma, Learning transfer, Productive friction, LLM-based pedagogical agents]
+video: "/videos/debsim.mp4"
+videoPreview: "/videos/debsim-preview.mp4"
+videoPoster: "/videos/debsim-poster.webp"
 selected: true
-order: 2
+highlightOrder: 3
+order: 7
 conferenceUrl: "https://iis-international.org/its2026/"
 conferenceName: "ITS 2026, Pafos, Cyprus"
 bibkey: kim2026debsim

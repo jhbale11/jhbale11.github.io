@@ -23,8 +23,10 @@ export const site = {
 export type NewsItem = { date: string; emoji: string; title: string; text: string; href?: string; upcoming?: boolean };
 
 export const news: NewsItem[] = [
-  { date: 'Nov 2026', emoji: '🎤', upcoming: true, title: 'Presenting CaseSense and ToneCanvas at UIST 2026', text: 'CaseSense (full paper) and ToneCanvas (poster) will be presented at UIST 2026.', href: '/publications/casesense' },
-  { date: 'Oct 2026', emoji: '🧑‍⚕️', upcoming: true, title: 'Poster at CSCW 2026', text: 'Our constraint RAG chatbot for dialysis care will be presented as a poster at the CSCW 2026 Companion.', href: '/publications/clinic-and-kitchen' },
+  { date: 'Feb 2027', emoji: '🇫🇮', upcoming: true, title: 'Heading to IUI 2027 in Helsinki, Finland', text: 'Attending the ACM Conference on Intelligent User Interfaces (IUI 2027), Feb 8–11, 2027.', href: 'https://iui.acm.org/2027/' },
+  { date: 'Dec 2026', emoji: '🎉', title: 'Ph.D. dissertation successfully completed!', text: 'Successfully completed my Ph.D. dissertation at Seoul National University.' },
+  { date: 'Nov 2026', emoji: '🇺🇸', title: 'Full paper and poster presented at UIST 2026 in Detroit', text: 'Presented CaseSense (full paper) and ToneCanvas (poster) at UIST 2026 in Detroit, Michigan.', href: '/publications/casesense' },
+  { date: 'Oct 2026', emoji: '🏔️', title: 'Poster presented at CSCW 2026 in Salt Lake City', text: 'Presented our constraint RAG chatbot for dialysis care at the CSCW 2026 Companion in Salt Lake City, Utah.', href: '/publications/clinic-and-kitchen' },
   { date: 'Sep 2026', emoji: '🎓', title: 'Yulchon AI Young Researcher Scholarship', text: 'Selected for the Yulchon AI Young Researcher Scholarship (AI+X) by the Nongshim Yulchon Foundation and the SNU AI Institute.' },
   { date: 'Aug 2026', emoji: '📝', title: 'Journal article accepted at the Interactive Journal of Medical Research', text: 'Our mixed-methods RCT of a personalized RAG chatbot for chronic kidney disease patients was accepted at i-JMR.', href: '/publications/ckd-rag-chatbot-rct' },
   { date: 'Jul 2026', emoji: '🇧🇷', title: 'Co-Overcooked presented at CogSci 2026 in Rio de Janeiro', text: 'Oral presentation at CogSci 2026, supported by a Student Travel Award.', href: '/publications/co-overcooked' },

@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icons from './Icons.astro';
-import { groupKey } from '../lib/pubs';
+import HoverVideo from './HoverVideo.astro';
+import { groupKey, isFirstAuthor } from '../lib/pubs';
 import { publisherLabel } from '../lib/links';
 
 interface Props { pub: CollectionEntry<'publications'> }
@@ -12,7 +13,7 @@ const type = groupKey(pub);
 const publisher = d.doi ?? (d.url && d.url !== d.arxiv ? d.url : undefined);
 const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
 ---
-<article class:list={['pitem', { 'has-thumb': !!d.teaser }]} data-first={d.category === 'first-author' ? '1' : '0'} data-type={type} data-tags={d.tags.join(' ')} data-year={d.year}>
+<article class:list={['pitem', { 'has-thumb': !!(d.teaser || d.videoPreview) }]} data-hv-root data-first={isFirstAuthor(pub) ? '1' : '0'} data-type={type} data-tags={d.tags.join(' ')} data-year={d.year}>
   <div class="pitem-body">
     <div class="rcard-row">
       <span class="rcard-venue">{d.venueShort} <span class="pitem-notes">· {notes}</span></span>
@@ -34,5 +35,7 @@ const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
       <a href={href}><Icons name="page" />details</a>
     </div>
   </div>
-  {d.teaser && <a class="pitem-thumb" href={href} aria-hidden="true" tabindex="-1"><img src={d.teaser} alt="" loading="lazy" /></a>}
+  {d.videoPreview && d.videoPoster
+    ? <a class="pitem-thumb is-video" href={href} aria-hidden="true" tabindex="-1"><HoverVideo src={d.videoPreview} poster={d.videoPoster} /></a>
+    : d.teaser && <a class="pitem-thumb" href={href} aria-hidden="true" tabindex="-1"><img src={d.teaser} alt="" loading="lazy" /></a>}
 </article>

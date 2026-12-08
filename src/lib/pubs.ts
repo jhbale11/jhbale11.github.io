@@ -16,13 +16,18 @@ const categoryRank: Record<Pub['data']['category'], number> = {
   domestic: 3,
 };
 
+// Within a year, `order` is the display position (1 = top, newest venue first).
 export function sortPubs(pubs: Pub[]): Pub[] {
   return [...pubs].sort((a, b) => {
     if (b.data.year !== a.data.year) return b.data.year - a.data.year;
-    if (categoryRank[a.data.category] !== categoryRank[b.data.category])
-      return categoryRank[a.data.category] - categoryRank[b.data.category];
-    return a.data.order - b.data.order;
+    if (a.data.order !== b.data.order) return a.data.order - b.data.order;
+    return categoryRank[a.data.category] - categoryRank[b.data.category];
   });
+}
+
+/** First author, or co-first author with equal contribution. */
+export function isFirstAuthor(p: Pub): boolean {
+  return p.data.category === 'first-author' || p.data.authors.some((a) => a.me && a.equal);
 }
 
 export async function getPubs(): Promise<Pub[]> {

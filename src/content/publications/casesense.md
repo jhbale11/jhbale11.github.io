@@ -20,8 +20,12 @@ teaserAlt: "CaseSense interface: exploration panel with natural-language search 
 tags: [hai, legal, vis]
 pdf: "/papers/2026-casesense.pdf"
 areas: [Legal Case Sensemaking, Multi-Dimensional Case Exploration, Visual Analytics for Law, Interactive Information Retrieval]
+video: "/videos/casesense.mp4"
+videoPreview: "/videos/casesense-preview.mp4"
+videoPoster: "/videos/casesense-poster.webp"
 selected: true
-order: 1
+highlightOrder: 1
+order: 2
 conferenceUrl: "https://uist.acm.org/2026/"
 conferenceName: "UIST 2026"
 bibkey: kim2026casesense

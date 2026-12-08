@@ -7,7 +7,7 @@ export const education = [
     place: 'Seoul, Korea',
     notes: [
       'Human-Centered Computing Lab · Advisor: Prof. Bongwon Suh · Expected graduation: Feb 2027',
-      'Dissertation (in progress): LLM-Augmented Interface Design for Domain Experts',
+      'Dissertation: LLM-Augmented Interface Design for Domain Experts (completed Dec 2026)',
     ],
   },
   {

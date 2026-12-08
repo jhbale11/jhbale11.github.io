@@ -21,7 +21,7 @@ pages: "1343–1349"
 tags: [edu]
 areas: [Accessibility, Assistive Technology, Education]
 selected: false
-order: 3
+order: 7
 lang: ko
 abstractSource: overview
 url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12131781"
