@@ -55,8 +55,8 @@ const tags = [
 </Base>
 
 <script>
-  const typeBtns = document.querySelectorAll<HTMLButtonElement>('[data-type]');
-  const tagBtns = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  const typeBtns = document.querySelectorAll<HTMLButtonElement>('.filters button[data-type]');
+  const tagBtns = document.querySelectorAll<HTMLButtonElement>('.filters button[data-tag]');
   const items = document.querySelectorAll<HTMLElement>('.pitem');
   const secs = document.querySelectorAll<HTMLElement>('.year-sec');
   const yearLinks = document.querySelectorAll<HTMLAnchorElement>('.year-nav a');
@@ -75,18 +75,14 @@ const tags = [
     secs.forEach((s) => { s.hidden = !s.querySelector('.pitem:not([hidden])'); });
     yearLinks.forEach((a) => { a.style.display = document.querySelector(`.year-sec[data-year="${a.dataset.year}"]:not([hidden])`) ? '' : 'none'; });
     empty?.classList.toggle('show', n === 0);
-    try {
-      const q = new URLSearchParams();
-      if (type !== 'all') q.set('type', type);
-      if (tag !== 'all') q.set('tag', tag);
-      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
-    } catch {}
   }
   typeBtns.forEach((b) => b.addEventListener('click', () => { type = b.dataset.type ?? 'all'; apply(); }));
   tagBtns.forEach((b) => b.addEventListener('click', () => { tag = b.dataset.tag ?? 'all'; apply(); }));
-  const q = new URLSearchParams(location.search);
-  type = q.get('type') ?? 'all'; tag = q.get('tag') ?? 'all';
-  if (type !== 'all' || tag !== 'all') apply();
+  // Filters always start at all / all, including when coming back with the browser's back button.
+  function reset() { type = 'all'; tag = 'all'; apply(); }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  reset();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

@@ -51,7 +51,7 @@ const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
       <section class="demo" aria-labelledby="demo-title">
         <p class="section-title" id="demo-title"><span><span class="emoji">🎬</span>Demonstration Video</span></p>
         <div class="demo-frame">
-          <video controls playsinline preload="metadata" poster={d.videoPoster} width="1920" height="1080">
+          <video controls muted playsinline preload="metadata" poster={d.videoPoster} width="1920" height="1080">
             <source src={d.video} type="video/mp4" />
             <a href={d.video}>Download the demonstration video</a>
           </video>

@@ -10,7 +10,6 @@ const { src, poster, class: cls } = Astro.props;
 <span class:list={['hv', cls]} data-hv>
   <img class="hv-poster" src={poster} alt="" loading="lazy" decoding="async" />
   <video class="hv-video" muted loop playsinline preload="none" data-src={src} aria-hidden="true" tabindex="-1"></video>
-  <span class="hv-hint" aria-hidden="true"><svg viewBox="0 0 16 16" width="9" height="9"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg><span class="hv-hint-t">hover to play</span></span>
   <span class="hv-bar" aria-hidden="true"><i></i></span>
 </span>
 
