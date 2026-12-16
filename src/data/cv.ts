@@ -1,8 +1,12 @@
-export const education = [
+type Part = { text: string; href?: string };
+type Education = { school: string; unit: string; unitUrl?: string; degree: Part[]; period: string; place: string; notes: string[] };
+
+export const education: Education[] = [
   {
     school: 'Seoul National University',
     unit: 'Graduate School of Convergence Science & Technology',
-    degree: 'Ph.D. (Integrated M.S./Ph.D.), Department of Intelligence and Information',
+    unitUrl: 'https://convergence.snu.ac.kr/',
+    degree: [{ text: 'Ph.D. (Integrated M.S./Ph.D.), Department of Intelligence and Information' }],
     period: 'Aug 2022 – Feb 2027',
     place: 'Seoul, Korea',
     notes: [
@@ -12,8 +16,14 @@ export const education = [
   },
   {
     school: 'Seoul National University',
-    unit: '',
-    degree: 'B.S. in Information Science & Culture; B.S. in Electrical & Computer Engineering',
+    unit: 'College of Liberal Studies',
+    unitUrl: 'https://cls.snu.ac.kr/',
+    degree: [
+      { text: 'B.S. in ' },
+      { text: 'Electrical & Computer Engineering', href: 'https://ece.snu.ac.kr/' },
+      { text: '; B.S. in ' },
+      { text: 'Information Science & Culture', href: 'https://isc.snu.ac.kr/' },
+    ],
     period: 'Mar 2015 – Aug 2022',
     place: 'Seoul, Korea',
     notes: ['GPA 3.96 / 4.3'],

@@ -29,7 +29,7 @@ const cats = Object.keys(categoryLabel) as (keyof typeof categoryLabel)[];
       <p class="section-title"><span><span class="emoji">🎓</span>Education</span></p>
       {education.map((e) => (
         <div class="row">
-          <div><div class="t"><img class="aff" src="/images/logo/snu.svg" alt="" style="margin-left:0" />{e.school}{e.unit ? <span class="s">, {e.unit}</span> : null}</div><div class="s">{e.degree}</div></div>
+          <div><div class="t"><img class="aff" src="/images/logo/snu.svg" alt="" style="margin-left:0" />{e.school}{e.unit ? <span class="s">, {e.unitUrl ? <a href={e.unitUrl} target="_blank" rel="noopener">{e.unit}</a> : e.unit}</span> : null}</div><div class="s">{e.degree.map((d) => d.href ? <a href={d.href} target="_blank" rel="noopener">{d.text}</a> : d.text)}</div></div>
           <div class="w">{e.period}<br />{e.place}</div>
           <ul>{e.notes.map((n) => <li>{n}</li>)}</ul>
         </div>
