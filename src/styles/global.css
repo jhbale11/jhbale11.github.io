@@ -416,6 +416,7 @@ a:hover .aff { filter: none; }
 /* person with a spatial headset */
 .v-body { fill: #a3b8e0; } .v-arm { stroke: #8aa3d4; stroke-width: 6.4; } .v-collar { fill: none; stroke: #8aa3d4; stroke-width: 1.7; stroke-linecap: round; }
 .v-skin { fill: #ecd5c6; } .v-ear { fill: #dcbcaa; } .v-hair { fill: #27344d; }
+.v-strand { fill: none; stroke: #4a5d86; stroke-width: 0.75; stroke-linecap: round; }
 .v-band-o { stroke: #a7b3c8; stroke-width: 5; } .v-band { stroke: #f6f8fb; stroke-width: 3.6; }
 .v-rib { stroke: #c5cedc; stroke-width: 3.2; stroke-dasharray: 0.5 1.4; stroke-linecap: butt; }
 .v-pod { fill: #e6eaf1; stroke: #a7b3c8; stroke-width: 0.6; }
@@ -423,6 +424,11 @@ a:hover .aff { filter: none; }
 .v-glass { fill: url(#v-glass); stroke: #cfd7e4; stroke-width: 0.9; }
 .v-eye { fill: url(#v-eye); }
 .v-glint { stroke: #fff; stroke-width: 0.9; opacity: 0.65; }
+/* smart glasses (proactive card): clear tinted lens, chunky dark frame, a small status light at the hinge */
+.v-lens { fill: rgb(196 220 250 / 0.6); stroke: #27344d; stroke-width: 1.35; stroke-linejoin: round; }
+.v-temple { fill: none; stroke: #27344d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v-pupil { fill: #27344d; }
+.v-led { fill: #7fd0ff; stroke: #fff; stroke-width: 0.5; }
 
 /* --- motion: plays while a panel is hovered (or on screen, on touch devices) --- */
 .m-card, .m-knob, .m-pulse, .p-pre, .p-card, .p-card2, .p-lock, .p-drop, .p-leaf, .p-q, .o-newbub, .o-prog, .o-hand, .o-knob, .o-fl { transform-box: fill-box; transform-origin: center; }
@@ -493,7 +499,7 @@ a:hover .aff { filter: none; }
 :is(.vis:hover, .vis.is-live) .o-prog { animation: o-prog 4.2s linear infinite; }
 :is(.vis:hover, .vis.is-live) :is(.o-knob, .o-hand, .o-rob1, .o-rob2) { animation-duration: 4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
 :is(.vis:hover, .vis.is-live) :is(.o-knob, .o-hand) { animation-name: o-knob; }
-:is(.vis:hover, .vis.is-live) .v-eye { animation: v-eye 2.4s ease-in-out infinite; }
+:is(.vis:hover, .vis.is-live) :is(.v-eye, .v-led) { animation: v-eye 2.4s ease-in-out infinite; }
 :is(.vis:hover, .vis.is-live) .o-rob1 { animation-name: o-rob1; }
 :is(.vis:hover, .vis.is-live) .o-rob2 { animation-name: o-rob2; }
 @media (prefers-reduced-motion: reduce) { .vis * { animation: none !important; } }
