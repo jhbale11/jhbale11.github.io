@@ -79,22 +79,21 @@ hr { border: 0; border-top: 1px solid var(--sep); margin: 0; }
   .hero-photo-wrap { float: right; width: 260px; height: 260px; margin: 0.35rem 0 1rem 2rem; shape-outside: circle(50% at 50% 50%); shape-margin: 2rem; }
 }
 @media (min-width: 900px) { .hero-photo-wrap { width: 290px; height: 290px; margin-left: 2.5rem; shape-margin: 2.5rem; } }
-.hero-photo { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); object-fit: cover; object-position: center 20%; border-radius: 50%; box-shadow: 0 0 0 4px rgb(var(--surface)); transition: transform 0.45s cubic-bezier(.2,.8,.2,1), opacity 0.35s; }
-/* story ring: a vivid gradient ring with a gap around the photo, a highlight that sweeps round it and a soft
-   breathing glow; on hover it breaks into spinning dashes like a story that is loading. The spinning layers are
-   pseudo-elements clipped by the ring, so the rotating squares never widen the page. */
-.hero-photo-wrap::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(from 210deg, #2a5aa3, #5fc8ee, #7f8cf5, #4a7ac4, #2a5aa3); filter: blur(13px); opacity: 0.26; pointer-events: none; animation: ring-breathe 3.6s ease-in-out infinite; transition: opacity 0.35s; }
+.hero-photo { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: cover; object-position: center 20%; border-radius: 50%; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), opacity 0.35s; }
+/* story ring: the navy-blue gradient ring spins slowly, a faint highlight sweeps round it and a soft glow breathes
+   behind it. The spinning layers are pseudo-elements clipped by the ring, so the rotating squares never widen the page. */
+.hero-photo-wrap::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 210deg, #2a5aa3, #6fb0e6, #4a7ac4, #2a5aa3); filter: blur(10px); opacity: 0.14; pointer-events: none; animation: ring-breathe 4.8s ease-in-out infinite; }
 .hero-photo-wrap.is-open::before { animation: none; opacity: 0; }
 .story-ring { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), opacity 0.35s; }
 .story-ring::before, .story-ring::after { content: ''; position: absolute; inset: 0; }
-.story-ring::before { background: conic-gradient(from 210deg, #1b355f, #2a5aa3, #4a7ac4, #5fc8ee, #7f8cf5, #2a5aa3, #1b355f); animation: ring-spin 7s linear infinite; }
-.story-ring::after { background: conic-gradient(from 0deg, transparent 0 56%, rgb(255 255 255 / 0.92) 76%, transparent 78%); animation: ring-spin 2.8s cubic-bezier(.65,.05,.35,.95) infinite; transition: opacity 0.25s; }
-@keyframes ring-breathe { 0%, 100% { opacity: 0.18; transform: scale(0.985); } 50% { opacity: 0.42; transform: scale(1.03); } }
-@keyframes ring-breathe-strong { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.05); } }
+.story-ring::before { background: conic-gradient(from 210deg, #1b355f, #2a5aa3, #4a7ac4, #6fb0e6, #2a5aa3, #1b355f); animation: ring-spin 9s linear infinite; }
+.story-ring::after { background: conic-gradient(from 0deg, transparent 0 66%, rgb(255 255 255 / 0.5) 80%, transparent 83%); animation: ring-spin 4.2s cubic-bezier(.6,.15,.4,.85) infinite; }
+@keyframes ring-breathe { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.24; } }
+@keyframes ring-breathe-hover { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.36; } }
 @keyframes ring-spin { to { transform: rotate(360deg); } }
-.hero-photo-wrap:is(:hover, :focus-visible) .story-ring::before { animation-duration: 2.4s; -webkit-mask: repeating-conic-gradient(#000 0 9.5deg, transparent 9.5deg 15deg); mask: repeating-conic-gradient(#000 0 9.5deg, transparent 9.5deg 15deg); }
-.hero-photo-wrap:is(:hover, :focus-visible) .story-ring::after { opacity: 0; }
-.hero-photo-wrap:is(:hover, :focus-visible):not(.is-open)::before { animation: ring-breathe-strong 1.8s ease-in-out infinite; }
+.hero-photo-wrap:is(:hover, :focus-visible) .story-ring::before { animation-duration: 3s; }
+.hero-photo-wrap:is(:hover, :focus-visible) .story-ring::after { animation-duration: 2.2s; }
+.hero-photo-wrap:is(:hover, :focus-visible):not(.is-open)::before { animation: ring-breathe-hover 2.4s ease-in-out infinite; }
 .hero-photo-wrap.is-open .story-ring { opacity: 0; transform: scale(0.35); visibility: hidden; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), opacity 0.35s, visibility 0s 0.45s; }
 .hero-photo-wrap:hover .hero-photo { transform: scale(1.02); }
 .bubbles { position: absolute; inset: 0; pointer-events: none; }
