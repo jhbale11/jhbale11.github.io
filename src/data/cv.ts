@@ -2,11 +2,11 @@ export const education = [
   {
     school: 'Seoul National University',
     unit: 'Graduate School of Convergence Science & Technology',
-    degree: 'Ph.D. Candidate (Integrated M.S./Ph.D.), Department of Intelligence and Information',
-    period: 'Aug 2022 – Present',
+    degree: 'Ph.D. (Integrated M.S./Ph.D.), Department of Intelligence and Information',
+    period: 'Aug 2022 – Feb 2027',
     place: 'Seoul, Korea',
     notes: [
-      'Human-Centered Computing Lab · Advisor: Prof. Bongwon Suh · Expected graduation: Feb 2027',
+      'Human-Centered Computing Lab · Advisor: Prof. Bongwon Suh · Degree conferral: Feb 2027',
       'Dissertation: LLM-Augmented Interface Design for Domain Experts (completed Dec 2026)',
     ],
   },

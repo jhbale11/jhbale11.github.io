@@ -1,0 +1,185 @@
+---
+/**
+ * Three small illustrations under the home contact links: malleable, proactive and
+ * omnipresent AI interfaces. Each one animates while hovered (or, on touch screens,
+ * while it is mostly on screen). Styles live in global.css under "research-vision strip".
+ */
+---
+<svg class="vision-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <filter id="v-shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#1b355f" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="v-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c74bd" /><stop offset="0.5" stop-color="#1f2c4a" /><stop offset="1" stop-color="#0f1626" />
+    </linearGradient>
+    <radialGradient id="v-eye">
+      <stop offset="0" stop-color="#a9dcff" stop-opacity="0.95" /><stop offset="1" stop-color="#a9dcff" stop-opacity="0" />
+    </radialGradient>
+    <path id="v-star" d="M0-6C.7-1.9 1.9-.7 6 0 1.9.7.7 1.9 0 6-.7 1.9-1.9.7-6 0-1.9-.7-.7-1.9 0-6Z" />
+  </defs>
+</svg>
+<div class="vision" role="group" aria-label="Research vision: malleable, proactive and omnipresent AI interfaces">
+  <figure class="vis vis--m">
+    <svg viewBox="0 0 280 100" role="img" aria-label="A single chat box reshapes into a workspace whose blocks move and rearrange themselves">
+      <rect class="v-ink v-paper v-card" x="12" y="18" width="78" height="64" rx="6" />
+      <path class="v-rule" d="M12 29h78" />
+      <circle class="v-dot" cx="19" cy="23.5" r="1.3" /><circle class="v-dot" cx="24" cy="23.5" r="1.3" /><circle class="v-dot" cx="29" cy="23.5" r="1.3" />
+      <rect class="v-bub" x="19" y="34" width="34" height="8" rx="4" />
+      <rect class="v-bub v-bub-me" x="46" y="45" width="37" height="8" rx="4" />
+      <rect class="v-bub" x="19" y="56" width="26" height="8" rx="4" />
+      <rect class="v-ink v-paper" x="19" y="68" width="64" height="9" rx="4.5" />
+      <path class="v-ink v-acc" d="M75 72.5h4m-1.8-1.8 1.8 1.8-1.8 1.8" />
+      <path class="v-arrow" d="M101 50h22m-6-5 6 5-6 5" />
+      <circle class="v-accfill m-pulse" cx="101" cy="50" r="2.2" />
+      <rect class="v-ghost" x="137" y="26" width="78" height="64" rx="6" />
+      <rect class="v-ink v-paper v-card" x="150" y="14" width="116" height="68" rx="6" />
+      <g class="m-chart">
+        <rect class="v-ink v-tint" x="157" y="21" width="50" height="32" rx="3" />
+        <path class="v-rule" d="M163 26v21h38" />
+        <circle class="v-accfill" cx="171" cy="41" r="1.9" /><circle class="v-accfill" cx="178" cy="34" r="1.9" /><circle class="v-accfill" cx="186" cy="38" r="1.9" /><circle class="v-accfill" cx="194" cy="29" r="1.9" />
+      </g>
+      <g class="m-col">
+        <rect class="v-ink v-paper" x="213" y="21" width="46" height="13" rx="3" />
+        <path class="v-soft v-sm" d="M219 27.5h34" /><circle class="v-ink v-acc v-paper m-knob" cx="241" cy="27.5" r="3" />
+        <rect class="v-ink v-fill" x="213" y="40" width="46" height="13" rx="3" />
+      </g>
+      <rect class="v-ghost m-slot" x="157" y="59" width="50" height="16" rx="3" />
+      <g class="m-card">
+        <rect class="v-ink v-acc v-paper v-card" x="207" y="59" width="50" height="16" rx="3" />
+        <path class="v-soft v-sm" d="M213 64.5h30M213 69.5h20" />
+      </g>
+      <path class="v-cursor m-cursor" d="M252 68v13l3.4-3 2.5 5.4 2.2-1-2.5-5.3 4.6-.3z" />
+      <g transform="translate(267 14) scale(0.9)"><use class="v-spark" href="#v-star" /></g>
+    </svg>
+    <figcaption><b>Malleable</b><span>Reshapes itself to fit each person and task.</span></figcaption>
+  </figure>
+  <figure class="vis vis--p">
+    <svg viewBox="0 0 280 100" role="img" aria-label="A man wearing a spatial headset. In the document floating in front of him the next lines are drafted and a suggestion appears before he asks; beside a plant in the room a watering reminder appears unprompted">
+      <path class="v-ink" d="M186 86h90" />
+      <g class="p-q"><g transform="translate(-34 -6.5) scale(0.86)">
+        <path class="v-ghost" d="M104 13c9 0 15 3.8 15 9s-6 9-15 9c-1.8 0-3.5-.2-5.2-.6l-5.3 3.2 1.4-4.9c-3.7-1.6-5.9-4-5.9-6.7 0-5.2 6-9 15-9z" />
+        <text class="v-q" x="104" y="26" text-anchor="middle">?</text>
+      </g></g>
+      <rect class="v-ink v-paper v-card" x="70" y="14" width="62" height="74" rx="6" />
+      <path class="v-soft" d="M78 26h40M78 35h46M78 44h26" />
+      <path class="v-ink v-acc p-caret" stroke-width="1.6" d="M109 40v8" />
+      <path class="v-pre p-pre p-pre1" d="M78 58h34" /><path class="v-pre p-pre p-pre2" d="M78 67h26" /><path class="v-pre p-pre p-pre3" d="M78 76h30" />
+      <g class="p-card">
+        <rect class="v-ink v-acc v-paper v-card" x="112" y="54" width="60" height="30" rx="6" />
+        <path class="v-soft v-sm" d="M131 63h32M119 74h20" />
+        <rect class="v-accfill" x="147" y="69.5" width="19" height="9.5" rx="4.75" />
+        <path class="v-check" d="M153 74.3l2.3 2.2 4-4.4" />
+        <g transform="translate(122 63) scale(0.72)"><use class="v-spark" href="#v-star" /></g>
+      </g>
+      <g class="p-leaf">
+        <path class="v-leaf" d="M206 68c-8 0-12-4.5-11.5-11 6.5.2 11 4 11.5 11zM206 65c0-7 4-11.5 11-11.5.3 6.5-3.5 11-11 11.5z" />
+        <path class="v-stem" d="M206 72v-8" />
+      </g>
+      <path class="v-pot" d="M197 72h18l-2.6 14h-12.8z" />
+      <path class="v-ink v-acc p-lock" d="M189 55v-6h6M217 49h6v6M223 86v6h-6M195 92h-6v-6" />
+      <path class="v-ghost p-lead" d="M223 49l6-6" />
+      <g class="p-card2">
+        <rect class="v-ink v-acc v-paper v-card" x="228" y="12" width="46" height="32" rx="6" />
+        <path class="v-accfill p-drop" d="M239 18c2.5 3 3.8 4.8 3.8 6.6a3.8 3.8 0 0 1-7.6 0c0-1.8 1.3-3.6 3.8-6.6z" />
+        <path class="v-soft v-sm" d="M248 22.5h19M235 35h13" />
+        <rect class="v-accfill" x="254" y="30.5" width="15" height="8.5" rx="4.25" />
+        <path class="v-check" stroke-width="1.2" d="M258.8 34.7l1.9 1.9 3.3-3.7" />
+      </g>
+      <g transform="translate(26 34) scale(1.05)">
+          <path class="v-body" transform="translate(0 -3)" d="M-18 80V39c0-11.5 5.5-17.5 12.5-18.5h7.5c7 1.5 11 7.5 11.5 15.5v44z" />
+          <path class="v-skin" d="M-3-12.5c7-1 12.5 2.5 13.5 8.5l.5 2.5 2.8 4.3-2.6 1.5.4 2.6c.2 3.2-2.2 5.4-5.8 5.4l-2.3-.2v9h-11.5V9c-5-3-6-13-1.5-18 1.5-2 3.8-3.5 6.5-3.5z" />
+          <path class="v-collar" d="M-8.8 18.2c3.5 2.2 9 2.2 13 0" />
+          <ellipse class="v-ear" cx="-4.2" cy="1" rx="2" ry="2.9" />
+          <path class="v-hair" d="M10-6.5C9-13.5 1-16.5-6-13.5c-6.5 3-8.5 9.5-6.5 15.5.5 2.5 2 5 4 6.5 0-2 .8-4 2-5.5 0-3.5 1.5-6 4.5-7.5 4-2 8-2.5 12-2z" />
+          <path class="v-band-o" d="M6-2.4C1-3.3-6-2.6-12.6.6" /><path class="v-band" d="M6-2.4C1-3.3-6-2.6-12.6.6" /><path class="v-rib" d="M-2-2.9C-6-2.6-9.5-1.2-12.2.4" />
+          <rect class="v-pod" x="-2.4" y="-4" width="6" height="2.5" rx="1.25" />
+          <path class="v-seal" d="M3.8-6.6h3.6v10.4H4.7c-.9-3.3-1.1-6.9-.9-10.4z" />
+          <rect class="v-pod" x="8.4" y="-8.5" width="2.6" height="1.5" rx=".7" />
+          <path class="v-glass" d="M6.4-7.3c5.2-.9 9.2 1.2 9.2 5.7s-3.6 6.3-9.2 5.6c-.7-3.8-.7-7.5 0-11.3z" />
+          <ellipse class="v-eye" cx="11" cy="-1.7" rx="3.4" ry="2.8" />
+          <path class="v-glint" d="M12.7-5.3c1.5 1.4 1.8 4 .6 6.2" />
+          <path class="v-arm" d="M-2 32c-3 13-3 26-2 49" />
+        </g>
+    </svg>
+    <figcaption><b>Proactive</b><span>Sees what you need and helps before you ask.</span></figcaption>
+  </figure>
+  <figure class="vis vis--o">
+    <svg viewBox="0 0 280 100" role="img" aria-label="A man wearing a spatial headset is surrounded by floating panels: an AI chat, a media window and a task plan. His hand moves a joystick on a control panel that steers a robot arm across the room">
+      <path class="v-ink" d="M232 90h44" />
+      <g class="o-fl o-fl2 v-far"><g transform="translate(92 10) skewY(-3)">
+        <rect class="v-ink v-paper v-card" width="70" height="46" rx="4" />
+        <rect class="v-tint" x="6" y="6" width="58" height="26" rx="2" />
+        <path class="v-mtn" d="M8 32l14-15 9.5 9 6.5-6 15 12z" />
+        <circle class="v-accfill" cx="51" cy="13.5" r="3.4" />
+        <path class="v-soft v-sm" d="M6 39.5h58" /><path class="v-prog o-prog" d="M6 39.5h30" />
+      </g></g>
+      <g class="o-fl o-fl1"><g transform="translate(52 6) skewY(3)">
+        <rect class="v-ink v-paper v-card" width="44" height="40" rx="4" />
+        <g transform="translate(8.5 8.5) scale(0.55)"><use class="v-spark" href="#v-star" /></g>
+        <path class="v-soft v-sm" d="M15 8.5h13" />
+        <rect class="v-bub" x="6" y="14.5" width="22" height="6.5" rx="3.25" />
+        <rect class="v-bub v-bub-me" x="16" y="22.5" width="22" height="6.5" rx="3.25" />
+        <rect class="v-bub o-newbub" x="6" y="30.5" width="17" height="6.5" rx="3.25" />
+      </g></g>
+      <g class="o-fl o-fl3"><g transform="translate(172 22) skewY(-4)">
+        <rect class="v-ink v-paper v-card" width="42" height="32" rx="4" />
+        <path class="v-soft v-sm" d="M6 7.5h14" />
+        <path class="v-ghost" d="M11 16.5q10-8 20 0" />
+        <rect class="v-accfill" x="7" y="18" width="7" height="7" rx="1.4" />
+        <rect class="v-ghost" x="27.5" y="18" width="7" height="7" rx="1.4" />
+      </g></g>
+      <path class="v-ghost o-tether" d="M112 76C150 94 205 92 245 86" />
+      <rect class="v-ink v-acc v-paper v-card" x="64" y="50" width="48" height="40" rx="5" />
+      <path class="v-soft v-sm" d="M71 57.5h14" />
+      <circle class="v-ink v-tint" cx="83" cy="73" r="10.5" />
+      <path class="v-rule" d="M83 66v14M76 73h14" />
+      <rect class="v-tint" x="99" y="64" width="9" height="6" rx="2" />
+      <rect class="v-accfill" x="99" y="74" width="9" height="6" rx="2" />
+      <rect class="v-base" x="246" y="81" width="22" height="9" rx="2" />
+      <g class="o-rob1">
+        <path class="v-rob" d="M257 79l-5-23" />
+        <g class="o-rob2">
+          <path class="v-rob" d="M252 56l-19-11" />
+          <g transform="translate(233 45) rotate(-150)">
+            <path class="v-grip" d="M2-4.5v9M2-4.5h6M2 4.5h6" />
+            <rect class="v-accfill" x="4.5" y="-2.6" width="5.2" height="5.2" rx="1" />
+          </g>
+        </g>
+        <circle class="v-joint" cx="252" cy="56" r="3" />
+      </g>
+      <circle class="v-joint" cx="257" cy="79" r="3.5" />
+      <g class="o-fl o-fl4">
+        <rect class="v-ink v-paper v-card" x="234" y="9" width="40" height="13" rx="6.5" />
+        <g transform="translate(242 15.5) scale(0.5)"><use class="v-spark" href="#v-star" /></g>
+        <path class="v-soft v-sm" d="M249 15.5h18" />
+      </g>
+      <g transform="translate(27 33) scale(1.05)">
+          <path class="v-body" transform="translate(0 -3)" d="M-18 80V39c0-11.5 5.5-17.5 12.5-18.5h7.5c7 1.5 11 7.5 11.5 15.5v44z" />
+          <path class="v-skin" d="M-3-12.5c7-1 12.5 2.5 13.5 8.5l.5 2.5 2.8 4.3-2.6 1.5.4 2.6c.2 3.2-2.2 5.4-5.8 5.4l-2.3-.2v9h-11.5V9c-5-3-6-13-1.5-18 1.5-2 3.8-3.5 6.5-3.5z" />
+          <path class="v-collar" d="M-8.8 18.2c3.5 2.2 9 2.2 13 0" />
+          <ellipse class="v-ear" cx="-4.2" cy="1" rx="2" ry="2.9" />
+          <path class="v-hair" d="M10-6.5C9-13.5 1-16.5-6-13.5c-6.5 3-8.5 9.5-6.5 15.5.5 2.5 2 5 4 6.5 0-2 .8-4 2-5.5 0-3.5 1.5-6 4.5-7.5 4-2 8-2.5 12-2z" />
+          <path class="v-band-o" d="M6-2.4C1-3.3-6-2.6-12.6.6" /><path class="v-band" d="M6-2.4C1-3.3-6-2.6-12.6.6" /><path class="v-rib" d="M-2-2.9C-6-2.6-9.5-1.2-12.2.4" />
+          <rect class="v-pod" x="-2.4" y="-4" width="6" height="2.5" rx="1.25" />
+          <path class="v-seal" d="M3.8-6.6h3.6v10.4H4.7c-.9-3.3-1.1-6.9-.9-10.4z" />
+          <rect class="v-pod" x="8.4" y="-8.5" width="2.6" height="1.5" rx=".7" />
+          <path class="v-glass" d="M6.4-7.3c5.2-.9 9.2 1.2 9.2 5.7s-3.6 6.3-9.2 5.6c-.7-3.8-.7-7.5 0-11.3z" />
+          <ellipse class="v-eye" cx="11" cy="-1.7" rx="3.4" ry="2.8" />
+          <path class="v-glint" d="M12.7-5.3c1.5 1.4 1.8 4 .6 6.2" />
+          <path class="v-arm" d="M0 31c5 14 17 19 28 16.5l18.5-5" />
+          <circle class="v-skin o-hand" cx="49.5" cy="41.4" r="3.5" />
+        </g>
+      <circle class="v-accfill v-knob o-knob" cx="83" cy="73" r="4.2" />
+    </svg>
+    <figcaption><b>Omnipresent</b><span>Use it anywhere, from floating panels to robots.</span></figcaption>
+  </figure>
+</div>
+<script>
+(() => {
+  // touch screens have no hover: animate a panel while it is mostly on screen
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting && e.intersectionRatio >= 0.7)), { threshold: [0, 0.7] });
+  document.querySelectorAll('.vis').forEach((el) => io.observe(el));
+})();
+</script>

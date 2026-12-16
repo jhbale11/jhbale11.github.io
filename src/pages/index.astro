@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icons from '../components/Icons.astro';
+import VisionStrip from '../components/VisionStrip.astro';
 import { site, news } from '../data/site';
 import { honors } from '../data/cv';
 import { getPubs } from '../lib/pubs';
@@ -24,7 +25,7 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
       url: 'https://jhbale11.github.io/',
       image: 'https://jhbale11.github.io/images/profile.jpg',
       email: `mailto:${site.email}`,
-      jobTitle: 'Ph.D. Candidate, HAI & LLM Researcher',
+      jobTitle: 'HAI & LLM Researcher, Ph.D.',
       affiliation: { '@type': 'Organization', name: site.university, url: site.universityUrl },
       worksFor: { '@type': 'Organization', name: site.lab, url: site.labUrl },
       alumniOf: { '@type': 'Organization', name: site.university },
@@ -65,26 +66,21 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
     </div>
     <div>
       <h1 class="home-title">{site.name}<span class="ko" lang="ko">{site.koreanName}</span></h1>
-      <p class="home-sub">👋 HAI &amp; LLM Researcher · Ph.D. Candidate at Seoul National University</p>
+      <p class="home-sub">👋 HAI &amp; LLM Researcher · Ph.D., Seoul National University (Feb 2027)</p>
       <div class="bio">
         <p>
-          I am a Human-AI Interaction (HAI) and LLM researcher, and a Ph.D. candidate in the
+          I am a Human-AI Interaction (HAI) researcher with a Ph.D. from the
           <a href={site.programUrl} target="_blank" rel="noopener">Department of Intelligence and Information</a> at
-          <a href={site.universityUrl} target="_blank" rel="noopener"><img class="aff" src="/images/logo/snu.svg" alt="" />Seoul National University</a>,
+          <a href={site.universityUrl} target="_blank" rel="noopener"><img class="aff" src="/images/logo/snu.svg" alt="" />Seoul National University</a> (Feb 2027),
           advised by <a href={site.advisorUrl} target="_blank" rel="noopener">Bongwon Suh</a> in the
           <a href={site.labUrl} target="_blank" rel="noopener"><img class="aff" src="/images/logo/hcc.png" alt="" />Human-Centered Computing Lab</a>.
-          I study <strong>human-centered interactive systems</strong>.
         </p>
         <p>
-          Models have improved fast, but the benefit people feel has not. The <strong>tacit knowledge</strong> experts build over years,
-          what they judge on and how, still has to pass through a single chat box. My research externalizes that knowledge into the
-          structure of interactive systems: I find problems in fields such as <strong>law</strong> and <strong>medicine</strong>, build the
-          full stack from data pipelines and agent orchestration to the interactive frontend, and derive design insights from
-          evaluations with real users.
-        </p>
-        <p>
-          As generation gets easier and human judgment matters more, my goal is a <strong>generalized set of guidelines for
-          human-centered AI system design</strong>.
+          I study <strong>the best interfaces for using AI models</strong>. So far I have built and tested them with experts in
+          <strong>law</strong> and <strong>medicine</strong>, and I am now extending this work to
+          <strong>generative AI UX that anyone can use</strong>. AI comes in many forms, such as LLMs, agents, and world models.
+          I explore how the interfaces to them, across devices and AR/VR, can be <strong>malleable</strong>,
+          <strong>proactive</strong>, and <strong>omnipresent</strong>.
         </p>
       </div>
       <div class="contact-line">
@@ -94,12 +90,13 @@ const interests = ['🤝 Human-AI Interaction', '🧩 LLM-Augmented Interfaces',
         <a href={site.github} target="_blank" rel="noopener"><Icons name="github" />GitHub</a>
         <a href={site.cvPdf} target="_blank" rel="noopener"><Icons name="cv" />CV</a>
       </div>
+      <VisionStrip />
     </div>
   </section>
 
   <section class="wrap section" id="research">
     <h2 class="h2-bar">Research Highlights ✨<a class="side" href="/publications">view all {pubs.length} →</a></h2>
-    <p class="lead lead-line"><span class="nb">Interactive systems that <b>externalize expert tacit knowledge</b>,</span> <span class="nb">at the intersection of <span class="em">human-AI interaction</span> and <span class="em">LLM systems</span>.</span></p>
+    <p class="lead lead-line"><span class="nb">Interfaces that help people <b>get the most out of AI models</b>,</span> <span class="nb">from <span class="em">law</span> and <span class="em">medicine</span> to <span class="em">learning</span> and <span class="em">writing</span>.</span></p>
     <div class="carousel" data-carousel>
       <button class="car-btn l" type="button" aria-label="Previous" data-dir="-1">←</button>
       <div class="car-track" data-track>

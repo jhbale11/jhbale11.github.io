@@ -1,7 +1,7 @@
 export const site = {
   name: 'Junghwan Kim',
   koreanName: '김정환',
-  role: 'Ph.D. Candidate',
+  role: 'Ph.D. (Feb 2027)',
   lab: 'Human-Centered Computing Lab',
   labShort: 'HCC Lab',
   labUrl: 'https://hcc.snu.ac.kr',
@@ -16,8 +16,7 @@ export const site = {
   scholar: 'https://scholar.google.com/citations?user=j03Cb5MAAAAJ&hl=en',
   github: 'https://github.com/jhbale11',
   cvPdf: '/cv/Junghwan_Kim_CV.pdf',
-  tagline: 'HAI & LLM researcher studying human-centered interactive systems: externalizing expert tacit knowledge into structures people can see and handle.',
-  thesis: 'Interface design, not model capability, is the primary bottleneck for expert use of large language models.',
+  tagline: 'Human-AI interaction researcher (Ph.D., Seoul National University) studying the best interfaces for using AI models: malleable, proactive, and omnipresent.',
 };
 
 export type NewsItem = { date: string; emoji: string; title: string; text: string; href?: string; upcoming?: boolean };
