@@ -114,6 +114,9 @@ hr { border: 0; border-top: 1px solid var(--sep); margin: 0; }
 .bio p { font-size: 0.9rem; font-weight: 300; margin-bottom: 0.75rem; text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere; }
 .bio a { font-weight: 400; }
 .bio a:hover { font-weight: 500; }
+.kind { white-space: nowrap; }
+.kind-ico { width: 1.05em; height: 1.05em; margin-right: 0.22em; display: inline-block; vertical-align: -0.16em; overflow: visible; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.kind-ico .f { fill: currentColor; stroke: none; }
 .aff { width: 15px; height: 15px; margin: 0 4px 1px 3px; display: inline-block; vertical-align: text-bottom; filter: grayscale(1) brightness(0) contrast(0.35); transition: filter 0.3s; border-radius: 3px; }
 a:hover .aff { filter: none; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-top: 1.1rem; font-size: 0.88rem; }
