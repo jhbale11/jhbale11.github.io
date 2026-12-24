@@ -26,6 +26,7 @@ export type NewsItem = { date: string; emoji: string; title: string; text: strin
 
 export const news: NewsItem[] = [
   { date: 'Feb 2027', emoji: '🇫🇮', upcoming: true, title: 'Heading to IUI 2027 in Helsinki, Finland', text: 'Presenting ToneCanvas (full paper) at the ACM Conference on Intelligent User Interfaces (IUI 2027), Feb 8–11, 2027.', href: 'https://iui.acm.org/2027/' },
+  { date: 'Apr 2027', emoji: '🇺🇸', upcoming: true, title: 'Heading to CHI 2027 in Pittsburgh, USA', text: 'Presenting Patchwork (full paper) at the ACM CHI Conference on Human Factors in Computing Systems (CHI 2027) in Pittsburgh, Pennsylvania.', href: 'https://chi2027.acm.org/' },
   { date: 'Dec 2026', emoji: '📄', title: 'Patchwork accepted to CHI 2027', text: 'Our full paper on an interactive canvas for human-AI collaboration in generative knowledge work, part of my dissertation, was accepted to CHI 2027.', href: '/publications/patchwork' },
   { date: 'Dec 2026', emoji: '🎨', title: 'ToneCanvas accepted to IUI 2027', text: 'Our full paper on a watercolor-palette interface for LLM-assisted tone control in creative writing was accepted to ACM IUI 2027.', href: '/publications/tonecanvas-iui' },
   { date: 'Dec 2026', emoji: '🎉', title: 'Ph.D. dissertation successfully completed!', text: 'Successfully completed my Ph.D. dissertation at Seoul National University.' },
