@@ -25,7 +25,7 @@ video: "/videos/co-overcooked.mp4"
 videoPreview: "/videos/co-overcooked-preview.mp4"
 videoPoster: "/videos/co-overcooked-poster.webp"
 selected: true
-highlightOrder: 4
+highlightOrder: 5
 order: 6
 scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=j03Cb5MAAAAJ&citation_for_view=j03Cb5MAAAAJ:YsMSGLbcyi4C"
 conferenceUrl: "https://cognitivesciencesociety.org/cogsci-2026/"

@@ -25,7 +25,9 @@ export const site = {
 export type NewsItem = { date: string; emoji: string; title: string; text: string; href?: string; upcoming?: boolean };
 
 export const news: NewsItem[] = [
-  { date: 'Feb 2027', emoji: '🇫🇮', upcoming: true, title: 'Heading to IUI 2027 in Helsinki, Finland', text: 'Attending the ACM Conference on Intelligent User Interfaces (IUI 2027), Feb 8–11, 2027.', href: 'https://iui.acm.org/2027/' },
+  { date: 'Feb 2027', emoji: '🇫🇮', upcoming: true, title: 'Heading to IUI 2027 in Helsinki, Finland', text: 'Presenting ToneCanvas (full paper) at the ACM Conference on Intelligent User Interfaces (IUI 2027), Feb 8–11, 2027.', href: 'https://iui.acm.org/2027/' },
+  { date: 'Dec 2026', emoji: '📄', title: 'Patchwork accepted to CHI 2027', text: 'Our full paper on an interactive canvas for human-AI collaboration in generative knowledge work, part of my dissertation, was accepted to CHI 2027.', href: '/publications/patchwork' },
+  { date: 'Dec 2026', emoji: '🎨', title: 'ToneCanvas accepted to IUI 2027', text: 'Our full paper on a watercolor-palette interface for LLM-assisted tone control in creative writing was accepted to ACM IUI 2027.', href: '/publications/tonecanvas-iui' },
   { date: 'Dec 2026', emoji: '🎉', title: 'Ph.D. dissertation successfully completed!', text: 'Successfully completed my Ph.D. dissertation at Seoul National University.' },
   { date: 'Nov 2026', emoji: '🇺🇸', title: 'Full paper and poster presented at UIST 2026 in Detroit', text: 'Presented CaseSense (full paper) and ToneCanvas (poster) at UIST 2026 in Detroit, Michigan.', href: '/publications/casesense' },
   { date: 'Oct 2026', emoji: '🏔️', title: 'Poster presented at CSCW 2026 in Salt Lake City', text: 'Presented our constraint RAG chatbot for dialysis care at the CSCW 2026 Companion in Salt Lake City, Utah.', href: '/publications/clinic-and-kitchen' },

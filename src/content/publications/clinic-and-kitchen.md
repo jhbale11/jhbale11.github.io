@@ -20,7 +20,7 @@ teaserAlt: "A constraint RAG chatbot bridging the clinical lab layer and the pat
 tags: [hai, health]
 areas: [Health Informatics, CSCW, Retrieval-Augmented Generation]
 selected: true
-highlightOrder: 5
+highlightOrder: 6
 order: 4
 abstractSource: overview
 conferenceUrl: "https://cscw.acm.org/2026/"

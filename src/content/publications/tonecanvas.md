@@ -21,8 +21,7 @@ areas: [Narrative Consistency, Character Voice, Visual Text Analytics, LLM-Augme
 video: "/videos/tonecanvas.mp4"
 videoPreview: "/videos/tonecanvas-preview.mp4"
 videoPoster: "/videos/tonecanvas-poster.webp"
-selected: true
-highlightOrder: 6
+selected: false
 order: 3
 conferenceUrl: "https://uist.acm.org/2026/"
 conferenceName: "UIST 2026"

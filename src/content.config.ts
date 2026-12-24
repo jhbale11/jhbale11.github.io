@@ -38,6 +38,8 @@ const publications = defineCollection({
     videoPoster: z.string().optional(),
     areas: z.array(z.string()).default([]),
     tags: z.array(z.enum(['hai','legal','health','edu','creative','agents','vis'])).default([]),
+    /** Accepted but not yet published: the page shows only title, authors and video. */
+    comingSoon: z.boolean().default(false),
     selected: z.boolean().default(false),
     /** Position in the home-page Research Highlights carousel (1 = first). */
     highlightOrder: z.number().optional(),

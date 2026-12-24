@@ -19,6 +19,7 @@ const description = d.blurb ?? `${d.title} (${d.venueShort}).`;
 const hasEqual = d.authors.some((a) => a.equal);
 const publisher = d.doi ?? (d.url && d.url !== d.arxiv ? d.url : undefined);
 const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
+const hasBody = !!pub.body?.trim();
 ---
 <Base title={d.shortTitle ?? d.title} description={description} image={d.teaser ?? d.videoPoster ?? '/images/profile.jpg'} type="article">
   <Fragment slot="head">
@@ -44,7 +45,7 @@ const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
       {d.arxiv && <a href={d.arxiv} target="_blank" rel="noopener"><Icons name="arxiv" />arXiv</a>}
       {d.conferenceUrl && <a href={d.conferenceUrl} target="_blank" rel="noopener"><Icons name="link" />{d.conferenceName ?? 'Conference'}</a>}
       {d.scholar && <a href={d.scholar} target="_blank" rel="noopener"><Icons name="scholar" />Google Scholar</a>}
-      {!d.pdf && !publisher && !d.arxiv && !d.conferenceUrl && <span class="small muted">Links will be added once the paper is published.</span>}
+      {!d.pdf && !publisher && !d.arxiv && !d.conferenceUrl && <span class="small muted">{d.comingSoon ? 'Paper and links: coming soon.' : 'Links will be added once the paper is published.'}</span>}
     </div>
 
     {d.video ? (
@@ -65,14 +66,14 @@ const notes = [d.format, d.presentation, d.status].filter(Boolean).join(' · ');
     )}
 
     <p class="section-title"><span><span class="emoji">📝</span>{d.abstractSource === 'official' ? 'Abstract' : 'Overview'}</span></p>
-    <div class="prose"><Content /></div>
+    {hasBody ? <div class="prose"><Content /></div> : <p class="pending-note">Coming soon.</p>}
     {d.abstractSource === 'overview' && <p class="notice">The official abstract will be posted once the paper is published. This overview is a short description of the work.</p>}
 
     {d.areas.length > 0 && <div class="kw interests">{d.areas.map((a) => <span class="tag">{a}</span>)}</div>}
 
     <div class="bib">
-      <div class="bib-head"><p class="section-title" style="margin: 0; border: 0; padding: 0"><span><span class="emoji">🔖</span>BibTeX</span></p><button class="copy" type="button" data-copy>Copy</button></div>
-      <pre><code>{bib}</code></pre>
+      <div class="bib-head"><p class="section-title" style="margin: 0; border: 0; padding: 0"><span><span class="emoji">🔖</span>BibTeX</span></p>{!d.comingSoon && <button class="copy" type="button" data-copy>Copy</button>}</div>
+      {d.comingSoon ? <p class="pending-note">Coming soon.</p> : <pre><code>{bib}</code></pre>}
     </div>
 
     <nav class="pager" aria-label="Adjacent publications">
